@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "80553712488",
+    "firebase_url": "https://empowher-c7f43-default-rtdb.firebaseio.com",
+    "project_id": "empowher-c7f43",
+    "storage_bucket": "empowher-c7f43.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:80553712488:android:93588fa6df76474e0714dd",
+        "android_client_info": {
+          "package_name": "com.example.woshield"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDNMXCwoR6rRYkbLe1uFlcoNAZmA-SD-FY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
