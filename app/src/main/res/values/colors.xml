@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Women Safety Brand Palette (EmpowHer / WoShield) -->
+    <color name="ws_bg_start">#2B0B3B</color>
+    <color name="ws_bg_mid">#52154E</color>
+    <color name="ws_bg_end">#881D58</color>
+    <color name="ws_bg_dark">#1A0724</color>
+
+    <color name="ws_primary">#C2185B</color>
+    <color name="ws_primary_dark">#880E4F</color>
+    <color name="ws_primary_light">#FCE4EC</color>
+    <color name="ws_accent">#E91E63</color>
+
+    <color name="ws_sos_red">#E53935</color>
+    <color name="ws_sos_red_dark">#B71C1C</color>
+    <color name="ws_sos_glow">#4DE53935</color>
+    <color name="ws_safe_teal">#00897B</color>
+    <color name="ws_safe_teal_light">#E0F2F1</color>
+    <color name="ws_plum_badge">#F3E5F5</color>
+
+    <color name="ws_surface_card">#FFF9FB</color>
+    <color name="ws_surface_soft">#FDF1F6</color>
+    <color name="ws_card_stroke">#F2D0DF</color>
+    <color name="ws_divider">#EFE1EA</color>
+    <color name="ws_toolbar_scrim">#991A0724</color>
+    <color name="ws_input_overlay">#26FFFFFF</color>
+
+    <color name="ws_text_primary">#240C2E</color>
+    <color name="ws_text_secondary">#6A4B73</color>
+    <color name="ws_text_on_dark">#FFFFFF</color>
+    <color name="ws_text_on_dark_muted">#E0CFE8</color>
+
+    <color name="ws_bubble_bot">#3D1850</color>
+    <color name="ws_bubble_user">#C2185B</color>
+
+    <!-- Backward-compatible Core Colors -->
+    <color name="primary">#C2185B</color>
+    <color name="primary_variant">#880E4F</color>
+    <color name="secondary">#00897B</color>
+
+    <!-- Background & Text Colors -->
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="gray">#808080</color>
+    <color name="light_gray">#EADCE4</color>
+    <color name="dark_gray">#5B4463</color>
+    <color name="black_transparent">#731A0724</color>
+    <color name="danger_color">#E53935</color>
+
+    <!-- Button Colors -->
+    <color name="button_color">#C2185B</color>
+    <color name="button_text_color">#FFFFFF</color>
+
+    <!-- Error & Warning Colors -->
+    <color name="red">#E53935</color>
+    <color name="error_red">#D32F2F</color>
+    <color name="warning_orange">#F57C00</color>
+
+    <!-- Success & Info Colors -->
+    <color name="success_green">#2E7D32</color>
+    <color name="info_blue">#7B1FA2</color>
+    <color name="theme1">#2B0B3B</color>
+    <color name="theme2">#C2185B</color>
+    <color name="theme3">#1A0724</color>
+</resources>

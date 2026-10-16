@@ -1,0 +1,52 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme for Women Safety (EmpowHer) -->
+    <style name="Base.Theme.EmpowHer" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/ws_primary</item>
+        <item name="colorPrimaryDark">@color/ws_bg_start</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/ws_safe_teal</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="android:statusBarColor">@color/ws_bg_start</item>
+        <item name="android:navigationBarColor">@color/ws_bg_start</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="m">false</item>
+    </style>
+
+    <style name="Theme.EmpowHer" parent="Base.Theme.EmpowHer" />
+
+    <!-- Style for Circular Images -->
+    <style name="CircleImage">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <!-- Dashboard Card -->
+    <style name="DashboardCard">
+        <item name="cardCornerRadius">20dp</item>
+        <item name="cardElevation">6dp</item>
+        <item name="android:layout_width">160dp</item>
+        <item name="android:layout_height">150dp</item>
+        <item name="android:layout_margin">12dp</item>
+        <item name="android:background">@color/ws_surface_card</item>
+    </style>
+
+    <!-- Card Content Layout -->
+    <style name="DashboardCardContainer">
+        <item name="android:gravity">center</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:padding">12dp</item>
+    </style>
+
+    <!-- Card Icon -->
+    <style name="DashboardIcon">
+        <item name="android:layout_width">56dp</item>
+        <item name="android:layout_height">56dp</item>
+        <item name="android:tint">@color/ws_primary</item>
+    </style>
+
+    <!-- Card Title -->
+    <style name="DashboardText">
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/ws_text_primary</item>
+    </style>
+</resources>

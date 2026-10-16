@@ -1,0 +1,13 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Dark mode shares the high-contrast deep plum & rose safety theme -->
+    <style name="Base.Theme.EmpowHer" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/ws_primary</item>
+        <item name="colorPrimaryDark">@color/ws_bg_start</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/ws_safe_teal</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="android:statusBarColor">@color/ws_bg_start</item>
+        <item name="android:navigationBarColor">@color/ws_bg_start</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="m">false</item>
+    </style>
+</resources>
