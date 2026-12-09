@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EmpowHer — Emergency Alert Confirmation</title>
+  <style>
+    :root {
+      --bg1: #2B0B3B;
+      --bg2: #881D58;
+      --card: #FFF9FB;
+      --primary: #C2185B;
+      --danger: #E53935;
+      --safe: #00897B;
+      --ink: #240C2E;
+      --muted: #6A4B73;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--bg1), var(--bg2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      color: var(--ink);
+    }
+    .card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--card);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #FCE4EC;
+      color: var(--danger);
+      letter-spacing: 0.05em;
+    }
+    h1 { margin: 12px 0 6px; font-size: 22px; }
+    p { margin: 6px 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+    .box {
+      margin: 16px 0;
+      padding: 14px;
+      border-radius: 14px;
+      background: #FDF1F6;
+      border: 1px solid #F2D0DF;
+      font-size: 14px;
+    }
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid #D9B7C9;
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+    button, a.btn {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 28px;
+      font-size: 15px;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .btn-map { background: var(--primary); color: #fff; }
+    .btn-ack { background: var(--safe); color: #fff; }
+    .btn-ack:disabled { background: #9E9E9E; cursor: not-allowed; }
+    .status-ok { color: var(--safe); font-weight: 700; }
+    .status-err { color: var(--danger); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="badge" id="statusBadge">EMERGENCY SOS</span>
+    <h1 id="title">Loading Emergency Alert...</h1>
+    <p id="subtitle">Checking one-time confirmation token...</p>
+
+    <div class="box" id="detailsBox" style="display:none;">
+      <div><strong>Reason:</strong> <span id="reasonText"></span></div>
+      <div><strong>Time:</strong> <span id="timeText"></span></div>
+      <div><strong>Auto-Deletes:</strong> <span id="expiryText"></span></div>
+    </div>
+
+    <a id="mapLink" class="btn btn-map" href="#" target="_blank" rel="noopener" style="display:none;">
+      Open Live SOS Location in Maps
+    </a>
+
+    <div id="ackForm" style="display:none; margin-top: 14px;">
+      <input type="text" id="responderName" placeholder="Your name (optional, e.g. Mom)" maxlength="40" />
+      <button id="ackBtn" class="btn-ack" onclick="confirmAlert()">
+        Confirm Help &amp; Stop Escalation
+      </button>
+    </div>
+
+    <p id="feedback" style="margin-top: 14px;"></p>
+  </div>
+
+  <script>
+    const DB_BASE = "https://empowher-c7f43-default-rtdb.firebaseio.com";
+    const params = new URLSearchParams(window.location.search);
+    const token = params.get("token");
+
+    async function loadAlert() {
+      if (!token) {
+        showError("Invalid Link", "Missing one-time alert confirmation token.");
+        return;
+      }
+      try {
+        const res = await fetch(`${DB_BASE}/AlertTokens/${encodeURIComponent(token)}.json`);
+        const data = await res.json();
+        if (!data) {
+          showError("Link Expired or Deleted", "This alert link is invalid or has passed its 24-hour privacy auto-deletion window.");
+          return;
+        }
+        if (data.expiresAt && Date.now() > data.expiresAt) {
+          showError("Link Expired", "Location data for this alert has expired after 24 hours.");
+          return;
+        }
+
+        document.getElementById("title").textContent = data.header || "EMPOWHER EMERGENCY ALERT";
+        document.getElementById("detailsBox").style.display = "block";
+        document.getElementById("reasonText").textContent = data.reason || "Emergency SOS";
+        document.getElementById("timeText").textContent = data.createdAt ? new Date(data.createdAt).toLocaleString() : "Just now";
+        document.getElementById("expiryText").textContent = data.expiresAt ? new Date(data.expiresAt).toLocaleString() : "Within 24h";
+
+        if (data.hasLocation && (data.latitude !== 0 || data.longitude !== 0)) {
+          const mapBtn = document.getElementById("mapLink");
+          mapBtn.href = `https://maps.google.com/?q=${data.latitude},${data.longitude}`;
+          mapBtn.style.display = "block";
+        }
+
+        if (data.used || data.acknowledged) {
+          document.getElementById("statusBadge").textContent = "CONFIRMED";
+          document.getElementById("statusBadge").style.background = "#E0F2F1";
+          document.getElementById("statusBadge").style.color = "#00897B";
+          document.getElementById("subtitle").textContent =
+            "This one-time link has already been confirmed by " + (data.acknowledgedBy || "a contact") + ".";
+        } else {
+          document.getElementById("subtitle").textContent =
+            "Confirm below to notify the sender that help is on the way and stop automatic 112 escalation.";
+          document.getElementById("ackForm").style.display = "block";
+        }
+      } catch (err) {
+        showError("Network Error", "Could not reach alert server: " + err.message);
+      }
+    }
+
+    async function confirmAlert() {
+      const btn = document.getElementById("ackBtn");
+      const name = (document.getElementById("responderName").value || "").trim() || "Browser Contact";
+      btn.disabled = true;
+      btn.textContent = "Confirming...";
+      try {
+        const res = await fetch(`${DB_BASE}/AlertTokens/${encodeURIComponent(token)}.json`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            acknowledged: true,
+            used: true,
+            acknowledgedAt: Date.now(),
+            acknowledgedBy: name
+          })
+        });
+        if (!res.ok) throw new Error("Server returned " + res.status);
+        document.getElementById("ackForm").style.display = "none";
+        document.getElementById("statusBadge").textContent = "CONFIRMED";
+        document.getElementById("statusBadge").style.background = "#E0F2F1";
+        document.getElementById("statusBadge").style.color = "#00897B";
+        const fb = document.getElementById("feedback");
+        fb.className = "status-ok";
+        fb.textContent = "Alert acknowledged! Escalation to next level / 112 has been stopped.";
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = "Confirm Help & Stop Escalation";
+        const fb = document.getElementById("feedback");
+        fb.className = "status-err";
+        fb.textContent = "Failed to confirm: " + err.message;
+      }
+    }
+
+    function showError(title, msg) {
+      document.getElementById("title").textContent = title;
+      document.getElementById("subtitle").textContent = msg;
+    }
+
+    loadAlert();
+  </script>
+</body>
+</html>

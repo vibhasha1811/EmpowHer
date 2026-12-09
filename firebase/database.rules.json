@@ -1,0 +1,19 @@
+{
+  "rules": {
+    ".read": true,
+    ".write": true,
+    "AlertTokens": {
+      ".indexOn": ["expiresAt"],
+      "$token": {
+        ".read": true,
+        ".write": "!data.exists() || !data.child('used').val()"
+      }
+    },
+    "emergency_logs": {
+      ".indexOn": ["expiresAt", "timestamp"]
+    },
+    "LiveLocations": {
+      ".indexOn": ["expiresAt", "timestamp"]
+    }
+  }
+}
